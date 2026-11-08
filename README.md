@@ -1,6 +1,7 @@
 # AlphAI MCP server
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![ChatGPT plugin](https://img.shields.io/badge/ChatGPT-Plugin%20directory-10a37f)](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.makeev%2Falphai--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers/io.github.makeev%2Falphai-mcp/versions/latest)
 [![Smithery](https://img.shields.io/badge/Smithery-Listed-000000)](https://smithery.ai/servers/mihail-makeev/alphai-news)
 [![mcp.so](https://img.shields.io/badge/mcp.so-Listed-1c1c1c)](https://mcp.so/server/alphai-news/makeev)
@@ -17,7 +18,7 @@ Every story is enriched with **per-ticker analysis**, a **category** (14 buckets
 a reasoning token.
 
 > This repo is the public home + `server.json` manifest of the **hosted** AlphAI MCP
-> server (the listing on [Smithery](https://smithery.ai/servers/mihail-makeev/alphai-news),
+> server (the listing in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64), on [Smithery](https://smithery.ai/servers/mihail-makeev/alphai-news),
 > [Glama](https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp),
 > [mcp.so](https://mcp.so/server/alphai-news/makeev), the
 > [MCP Registry](https://registry.modelcontextprotocol.io) and
@@ -26,6 +27,9 @@ a reasoning token.
 > **nothing to self-host**: to use it, just connect to `https://mcp.alphai.io/mcp`.
 
 ## Connect
+
+**ChatGPT:** install AlphAI from the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64).
+Click **Install plugin**, then sign in to AlphAI and approve access.
 
 The server speaks **Streamable HTTP** at `https://mcp.alphai.io/mcp`. Add it to any
 OAuth-capable MCP client. Claude Code:
@@ -56,6 +60,7 @@ JSON config clients (Cline, Cursor and similar):
 
 | Client | Config |
 |---|---|
+| **ChatGPT** | [Plugin directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64) → Install plugin |
 | **Claude Desktop / claude.ai** | Settings → Connectors → Add custom connector → `https://mcp.alphai.io/mcp` |
 | **Cursor** | `~/.cursor/mcp.json` → `{ "mcpServers": { "alphai": { "type": "http", "url": "https://mcp.alphai.io/mcp" } } }` |
 | **VS Code Copilot** | `.vscode/mcp.json` → `{ "servers": { "alphai": { "type": "http", "url": "https://mcp.alphai.io/mcp" } } }` |
@@ -126,6 +131,7 @@ peer read-across, manage alerts): **[makeev/alphai-claude-skills](https://github
 
 - **Playground & docs** — https://alphai.io/mcp
 - **REST API & SDKs** (Python + TypeScript) — https://alphai.io/developers
+- **ChatGPT plugin** — https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64
 - **Smithery listing** — https://smithery.ai/servers/mihail-makeev/alphai-news
 - **Glama connector** — https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp
 - **MCP Registry** — `io.github.makeev/alphai-mcp`
