@@ -76,7 +76,7 @@ MCP Server URL: https://mcp.alphai.io/mcp
 - `alphai_stories` - Stories: events two or more publishers reported, summarised from their articles; `list=top` ranks the last 48h, `list=latest` pages newest-first
 - `alphai_story` - One story by `story_id` (the key every news item carries): summary, key facts with sources, per-ticker read, open questions, plus the articles behind it
 - `alphai_actionable_now` - Breaking, decision-grade news (actionability + novelty gate)
-- `alphai_insider_news` - SEC Form 4 insider-trade news
+- `alphai_insider_news` - SEC Form 4 insider-trade news (each sale labelled `discretionary`, `plan_like` or `unknown`; `decision` filters by the label)
 - `alphai_insider_clusters` - Issuers where several insiders bought on the open market in one run of purchases (Form 4, labeled per buyer)
 - `alphai_pair_analysis` - Two-ticker read-across (news naming both companies)
 - `alphai_article` - Fetch a single article by `uid` (adds a structured `earnings` read on SEC filings; an 8-K, a 6-K earnings release or a PR Newswire release also returns its `event` block)
@@ -117,6 +117,32 @@ keeps items of those types (OR), including events listed in `event.also`. In
 Neither tool takes it with `sort="ingested"`. To follow new events, poll
 `alphai_news_search` in the default order with `from_date`. History depth follows the
 plan's news archive.
+
+### Insider sale label
+
+Every Form 4 sale in the `insider` block of `alphai_insider_news`, and of `alphai_article`
+on a Form 4 row, carries `decision` and `decision_reason`. `decision` is `discretionary`
+when no plan or paperwork in the filing explains the sale: the insider chose to sell. It
+is `plan_like` when the sale follows from a 10b5-1 plan or from paperwork, such as shares
+sold to pay the tax on vesting or to cover an option exercise. It is `unknown` when the
+filing does not say enough to tell. Only sales (`transaction_code` `S`) are labelled:
+purchases, a sale to the issuer (`D`) and other codes carry `null`. An event with several
+sales is `discretionary` if any of them is, else `unknown` if any of them is, else
+`plan_like`. `decision_reason` names what decided the label, taken from the largest sale
+that set it: `plan_10b5_1`, `tax_withholding`, `exercise_cover` or
+`stated_non_discretionary` with `plan_like`; `open_market`, `exercise_and_sell` or
+`sold_all_vested` with `discretionary`; `partial_vest_sale`, `cover_ambiguous`,
+`mixed_acquisitions`, `price_disputed` or `no_lines` with `unknown`. The reason can be
+`null` next to a label.
+
+The label is read from the whole filing, not only from the 10b5-1 checkbox, so
+`is_10b5_1=false` still includes tax sales, and `plan_10b5_1` can come with
+`is_10b5_1: false` when a footnote names the plan. To keep only the sales an insider
+chose to make, pass `decision="discretionary"` to `alphai_insider_news`. The three values
+do not overlap: together with the events that hold no sale they add up to the unfiltered
+feed. `decision` combines with `ticker`, `is_10b5_1`, the date range and
+`sort="ingested"`. The label can be revised as the reading rules improve, and
+`sort="ingested"` does not send a revised event again.
 
 ## Tiers
 
