@@ -70,8 +70,8 @@ JSON config clients (Cline, Cursor and similar):
 
 MCP Server URL: https://mcp.alphai.io/mcp
 
-- `alphai_news_search` - Full-text + filtered news search (query, tickers, category, dates, relevance)
-- `alphai_ticker_news` - Latest news for one ticker (optionally incl. insider)
+- `alphai_news_search` - Full-text + filtered news search (query, tickers, category, dates, relevance, corporate `event_type`)
+- `alphai_ticker_news` - Latest news for one ticker (optionally incl. insider; `event_type` keeps corporate events of the given types)
 - `alphai_trending` - Top articles of the last 48h by relevance, reprints collapsed
 - `alphai_stories` - Stories: events two or more publishers reported, summarised from their articles; `list=top` ranks the last 48h, `list=latest` pages newest-first
 - `alphai_story` - One story by `story_id` (the key every news item carries): summary, key facts with sources, per-ticker read, open questions, plus the articles behind it
@@ -79,7 +79,7 @@ MCP Server URL: https://mcp.alphai.io/mcp
 - `alphai_insider_news` - SEC Form 4 insider-trade news
 - `alphai_insider_clusters` - Issuers where several insiders bought on the open market in one run of purchases (Form 4, labeled per buyer)
 - `alphai_pair_analysis` - Two-ticker read-across (news naming both companies)
-- `alphai_article` - Fetch a single article by `uid` (adds a structured `earnings` read on SEC filings)
+- `alphai_article` - Fetch a single article by `uid` (adds a structured `earnings` read on SEC filings; an 8-K, a 6-K earnings release or a PR Newswire release also returns its `event` block)
 - `alphai_earnings` - AlphAI's filing-verified earnings reads per ticker, plus the next report date
 - `alphai_calendar` - Scheduled macro releases (CPI, FOMC, jobless claims) with times and the coverage that followed
 - `alphai_macro` - Macro-economy feed (prints, central banks, rates, FX, commodities)
@@ -92,6 +92,31 @@ MCP Server URL: https://mcp.alphai.io/mcp
 All tools are **read-only** except the `alphai_alerts_*` writes, which only ever touch the
 caller's own subscriptions. Full schemas, params and defaults are advertised by the server
 (annotations included) and documented at [alphai.io/mcp](https://alphai.io/mcp).
+
+### Corporate events
+
+News items that come from an SEC 8-K filing, a 6-K earnings release or a PR Newswire
+release carry an `event` block in `alphai_news_search`, `alphai_ticker_news` and
+`alphai_article`. Its `type` is one of 17: `earnings`, `earnings_date`, `exec_change`,
+`m_and_a`, `offering`, `debt_financing`, `dividend`, `buyback`, `contract_award`,
+`guidance_update`, `stock_split`, `listing_notice`, `shareholder_vote`, `bankruptcy`,
+`restructuring`, `clinical_regulatory`, `other`. The block also gives the company's
+`role`, the `stage` of a deal or an offering, the `counterparty`, and `facts` quoted from
+the document. A fact is `{name, value, number, number_high, unit, scale}`: `value` is the
+document's own wording (a normalized label for enumerated facts such as `kind` or
+`frequency`), and the number, unit and scale are parsed from it. `also` lists the other
+events of the same document with their own facts, such as a dividend or new guidance
+inside an earnings release. `verified` is false when a quoted fact could not be found in
+the document and was left out, or while the facts are still being read. The block
+usually appears within minutes of the item and is `null` until then. Press coverage and
+Form 4 rows have no event.
+
+`event_type=["buyback", "dividend"]` on `alphai_news_search` and `alphai_ticker_news`
+keeps items of those types (OR), including events listed in `event.also`. In
+`alphai_news_search` it combines with tickers, category and dates, but not with `query`.
+Neither tool takes it with `sort="ingested"`. To follow new events, poll
+`alphai_news_search` in the default order with `from_date`. History depth follows the
+plan's news archive.
 
 ## Tiers
 
