@@ -3,7 +3,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![ChatGPT plugin](https://img.shields.io/badge/ChatGPT-Plugin%20directory-10a37f)](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.makeev%2Falphai--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers/io.github.makeev%2Falphai-mcp/versions/latest)
-[![Smithery](https://img.shields.io/badge/Smithery-Listed-000000)](https://smithery.ai/servers/mihail-makeev/alphai-news)
 [![mcp.so](https://img.shields.io/badge/mcp.so-Listed-1c1c1c)](https://mcp.so/server/alphai-news/makeev)
 [![Glama](https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp)
 [![Mentioned in Awesome MCP Servers](https://awesome.re/mentioned-badge.svg)](https://github.com/punkpeye/awesome-mcp-servers)
@@ -18,7 +17,7 @@ Every story is enriched with **per-ticker analysis**, a **category** (14 buckets
 a reasoning token.
 
 > This repo is the public home + `server.json` manifest of the **hosted** AlphAI MCP
-> server (the listing in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64), on [Smithery](https://smithery.ai/servers/mihail-makeev/alphai-news),
+> server (the listing in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64), on
 > [Glama](https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp),
 > [mcp.so](https://mcp.so/server/alphai-news/makeev), the
 > [MCP Registry](https://registry.modelcontextprotocol.io) and
@@ -40,8 +39,7 @@ claude mcp add --transport http alphai https://mcp.alphai.io/mcp
 
 Connecting opens a browser for **OAuth 2.1** (DCR + PKCE) — a login, no key to
 copy-paste. ChatGPT, Claude Desktop / claude.ai, Cursor, VS Code, Windsurf and Gemini
-connect the same way. Or use the one-click listing on
-[Smithery](https://smithery.ai/servers/mihail-makeev/alphai-news).
+connect the same way.
 
 JSON config clients (Cline, Cursor and similar):
 
@@ -66,7 +64,7 @@ JSON config clients (Cline, Cursor and similar):
 | **VS Code Copilot** | `.vscode/mcp.json` → `{ "servers": { "alphai": { "type": "http", "url": "https://mcp.alphai.io/mcp" } } }` |
 | **Generic** | Streamable HTTP, URL `https://mcp.alphai.io/mcp`, OAuth 2.1 |
 
-## Tools (21)
+## Tools (22)
 
 MCP Server URL: https://mcp.alphai.io/mcp
 
@@ -80,18 +78,21 @@ MCP Server URL: https://mcp.alphai.io/mcp
 - `alphai_insider_clusters` - Issuers where several insiders bought on the open market in one run of purchases (Form 4, labeled per buyer)
 - `alphai_pair_analysis` - Two-ticker read-across (news naming both companies)
 - `alphai_article` - Fetch a single article by `uid` (adds a structured `earnings` read on SEC filings; an 8-K, a 6-K earnings release or a PR Newswire release also returns its `event` block)
-- `alphai_earnings` - AlphAI's filing-verified earnings reads per ticker, plus the next report date
+- `alphai_earnings` - AlphAI's earnings reads per ticker from SEC 8-K and 6-K filings, every figure checked against the filing, guidance set against the previous outlook (`vs_prior_guidance`), plus the next report date
+- `alphai_earnings_calendar` - Who reports when: confirmed report dates by day and session, up to 45 days ahead, and with `days_back` the companies that reported in the last 7 days
 - `alphai_calendar` - Scheduled macro releases (CPI, FOMC, jobless claims) with times and the coverage that followed
 - `alphai_macro` - Macro-economy feed (prints, central banks, rates, FX, commodities)
 - `alphai_tickers` - Discover supported tickers (US stocks, ETFs, crypto & foreign listings, incl. each one's `next_report_date`)
 - `alphai_watchlist_brief` - Recent news and filing events for your saved watchlist, on every plan
 - `alphai_radar` - News activity and tone across the market or your saved watchlist, with linked evidence, 4h/24h windows and snapshot-pinned pagination
 - `search` / `fetch` - Citation-ready article discovery and retrieval for compatible research clients
-- `alphai_alerts_list` / `alphai_alerts_subscribe` / `alphai_alerts_unsubscribe` - Manage your own ticker alert subscriptions *(Basic/Pro)*
+- `alphai_alerts_list` / `alphai_alerts_subscribe` / `alphai_alerts_unsubscribe` - Manage your own ticker alert subscriptions *(Basic/Pro; subscribe and unsubscribe need the `alerts.write` OAuth scope)*
 
 All tools are **read-only** except the `alphai_alerts_*` writes, which only ever touch the
 caller's own subscriptions. Full schemas, params and defaults are advertised by the server
-(annotations included) and documented at [alphai.io/mcp](https://alphai.io/mcp).
+(annotations included) and documented at [alphai.io/mcp](https://alphai.io/mcp). In the
+ChatGPT plugin a new tool or argument appears after OpenAI reviews the update, so the
+plugin can trail the server.
 
 ### Corporate events
 
@@ -101,15 +102,21 @@ release carry an `event` block in `alphai_news_search`, `alphai_ticker_news` and
 `m_and_a`, `offering`, `debt_financing`, `dividend`, `buyback`, `contract_award`,
 `guidance_update`, `stock_split`, `listing_notice`, `shareholder_vote`, `bankruptcy`,
 `restructuring`, `clinical_regulatory`, `other`. The block also gives the company's
-`role`, the `stage` of a deal or an offering, the `counterparty`, and `facts` quoted from
-the document. A fact is `{name, value, number, number_high, unit, scale}`: `value` is the
-document's own wording (a normalized label for enumerated facts such as `kind` or
-`frequency`), and the number, unit and scale are parsed from it. `also` lists the other
-events of the same document with their own facts, such as a dividend or new guidance
-inside an earnings release. `verified` is false when a quoted fact could not be found in
-the document and was left out, or while the facts are still being read. The block
-usually appears within minutes of the item and is `null` until then. Press coverage and
-Form 4 rows have no event.
+`role` (`seller` when it sells a business, assets or a stake it owns), the `stage` of a
+deal or an offering, the `counterparty` (the buyer when the company sells), and `facts`
+quoted from the document. A fact is `{name, value, number, number_high, unit, scale}`:
+`value` is the document's own wording (a normalized label for enumerated facts such as
+`kind` or `frequency`), and the number, unit and scale are parsed from it. `also` lists
+the other events of the same document with their own facts, such as a dividend or new
+guidance inside an earnings release. A filing that reports several parts of one
+`debt_financing`, `offering` or `exec_change` event (three tranches of notes, two
+executives leaving) keeps the first part in `event` and lists the rest in `also` with
+the same `type`. On `guidance_update`, the `direction` fact can be `narrow`: the company
+calls the range narrowed, and the midpoint can still move, so compare `new_value` with
+`prior_value`. `verified` is false when a quoted fact could not be found in the document
+and was left out, or while the facts are still being read. The block usually appears
+within minutes of the item and is `null` until then. Press coverage and Form 4 rows have
+no event.
 
 `event_type=["buyback", "dividend"]` on `alphai_news_search` and `alphai_ticker_news`
 keeps items of those types (OR), including events listed in `event.also`. In
@@ -173,6 +180,11 @@ Both tool discovery (`tools/list`) and calls require authentication. Headless
 clients can use the same API key as the REST API in an `Authorization: Bearer
 ak_live_…` header; never put a key in the URL. OAuth and API keys have tool parity.
 
+OAuth scopes: `tools.read`, `tools.bulk` and `alerts.write`. `alphai_alerts_subscribe`
+and `alphai_alerts_unsubscribe` answer `insufficient_scope` without `alerts.write`; a
+connection approved before October 25, 2026 lacks it, so disconnect and reconnect once.
+API keys carry every scope.
+
 ## Ready-made Claude Code skills
 
 Drop-in skills that drive these tools (stock brief, market pulse, insider radar,
@@ -183,7 +195,6 @@ peer read-across, manage alerts): **[makeev/alphai-claude-skills](https://github
 - **Playground & docs** — https://alphai.io/mcp
 - **REST API & SDKs** (Python + TypeScript) — https://alphai.io/developers
 - **ChatGPT plugin** — https://chatgpt.com/plugins/plugin_asdk_app_6ac9df3f46e88191914f16c4af63ce64
-- **Smithery listing** — https://smithery.ai/servers/mihail-makeev/alphai-news
 - **Glama connector** — https://glama.ai/mcp/connectors/io.github.makeev/alphai-mcp
 - **MCP Registry** — `io.github.makeev/alphai-mcp`
 - **Changelog** — https://alphai.io/changelog

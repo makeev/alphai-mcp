@@ -9,8 +9,11 @@ documents it.
 - Endpoint: `https://mcp.alphai.io/mcp`
 - Transport: Streamable HTTP
 - Auth: OAuth 2.1 with Dynamic Client Registration and PKCE. The MCP client opens a
-  browser window for login on first connect. There is no API key, token, or
-  environment variable to configure.
+  browser window for login on first connect. With OAuth there is no API key, token,
+  or environment variable to configure.
+- Headless clients that cannot open a browser can send an AlphAI API key
+  (`ak_live_...`, created at https://alphai.io/account/api-keys) in an
+  `Authorization: Bearer` header instead. Never put the key in the URL.
 
 ## Configuration
 
@@ -49,5 +52,6 @@ list of scored news stories confirms the connection works end to end.
 
 - Free tier: 20 requests per minute, 100 requests per day, no card required.
 - All tools are read-only except `alphai_alerts_*`, which manage only the caller's own
-  alert subscriptions and require a Basic or Pro plan.
+  alert subscriptions and require a Basic or Pro plan. Over OAuth, subscribing and
+  unsubscribing also need the `alerts.write` scope.
 - Developer docs: https://alphai.io/developers
