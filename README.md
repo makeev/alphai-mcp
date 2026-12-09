@@ -185,10 +185,14 @@ and `alphai_alerts_unsubscribe` answer `insufficient_scope` without `alerts.writ
 connection approved before October 25, 2026 lacks it, so disconnect and reconnect once.
 API keys carry every scope.
 
-## Ready-made Claude Code skills
+## Agent Skills
 
-Drop-in skills that drive these tools (stock brief, market pulse, insider radar,
-peer read-across, manage alerts): **[makeev/alphai-claude-skills](https://github.com/makeev/alphai-claude-skills)**.
+- **Research workflows for any agent:** **[makeev/alphai-holiday-skills](https://github.com/makeev/alphai-holiday-skills)**.
+  Four skills that drive these tools: portfolio check-up, insider conviction, back from break and
+  guidance scorecard. They install in Codex, Claude Code, Cursor, GitHub Copilot and Gemini CLI with
+  `npx skills add makeev/alphai-holiday-skills --skill '*'`, and each workflow fits the Free plan.
+- **Claude Code skills:** **[makeev/alphai-claude-skills](https://github.com/makeev/alphai-claude-skills)**.
+  Stock brief, market pulse, insider radar, peer read-across and manage alerts.
 
 ## Links
 
