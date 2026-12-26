@@ -1,0 +1,15 @@
+{
+  "name": "alphai-mcp-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit --strict --skipLibCheck --target es2022 --types node --module nodenext typescript_mcp_client.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}

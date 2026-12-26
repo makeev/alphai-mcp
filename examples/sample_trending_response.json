@@ -1,0 +1,266 @@
+{
+  "result": [
+    {
+      "uid": "10a3540fee801baf",
+      "title": "Palo Alto Networks acquires Terra Security to unite AI offense and defence",
+      "url": "https://www.adgully.com/post/25446/palo-alto-networks-acquires-terra-security-to-unite-ai-offense-and-defence",
+      "source": "adgully.com",
+      "source_domain": "adgully.com",
+      "summary": "Palo Alto Networks plans to acquire Terra Security, an Israeli cybersecurity startup, for $500M-$550M. Terra's AI-driven offensive security tools will integrate with Palo Alto's Cortex platform. The deal is expected to close in Q3 2027, enhancing Palo Alto's AI security offerings.",
+      "category": "mergers_acquisitions",
+      "relevance_score": 8,
+      "time_published": "2026-12-26T04:47:00+00:00",
+      "created_at": "2026-12-26T05:51:21.791363+00:00",
+      "banner_image": "https://erp.adgully.com/artical_image/9545893c7def788c4b46aebfec6d2169.jpeg",
+      "source_type": "gdelt",
+      "tickers": [
+        "PANW"
+      ],
+      "read_time_minutes": 2,
+      "ownership_form": null,
+      "insider": null,
+      "filing": null,
+      "event": null,
+      "analysis": {
+        "actionability": "medium",
+        "information_novelty": 7,
+        "timing_relevance": "Announced now; closing expected February to April 2027",
+        "market_sentiment_alignment": "Neutral to mildly positive for PANW, consistent with its AI security positioning",
+        "background_context": "Palo Alto Networks is a large US cybersecurity company. Terra Security is an Israeli startup focused on agentic offensive security. Agentic attack frameworks such as ARTEX are cited as the reason for the deal.",
+        "market_relevance_summary": "Palo Alto Networks is acquiring an AI offensive security startup for a reported $500M to $550M. Financial terms are not officially disclosed.",
+        "indirect_market_effects": {
+          "sector_implications": "Reinforces consolidation in AI-driven offensive security and agentic attack defense among large cybersecurity vendors.",
+          "regional_market_impact": "Israeli cybersecurity startup exit reported by Israeli outlets Calcalist and Globes.",
+          "global_market_relevance": "Modest. A mid-sized tuck-in deal by a large-cap US cybersecurity vendor."
+        },
+        "alternative_perspectives": {
+          "contrarian_view": "At roughly $500M to $550M, the deal is small for Palo Alto Networks, so it may add little to earnings or growth.",
+          "overlooked_factors": "Terra's integration into Cortex and Unit 42 could determine whether the product adds recurring revenue or stays a feature."
+        },
+        "key_entities": [
+          {
+            "name": "Palo Alto Networks",
+            "entity_type": "company",
+            "description": "US cybersecurity company acquiring Terra Security."
+          },
+          {
+            "name": "Terra Security",
+            "entity_type": "company",
+            "description": "Israeli startup in agentic offensive security, co-founded by Shahar Peled."
+          },
+          {
+            "name": "Nikesh Arora",
+            "entity_type": "person",
+            "description": "Chairman and CEO of Palo Alto Networks."
+          },
+          {
+            "name": "Calcalist",
+            "entity_type": "media",
+            "description": "Israeli business outlet that reported the deal at about $550M."
+          },
+          {
+            "name": "Globes",
+            "entity_type": "media",
+            "description": "Israeli business outlet that reported the deal at about $500M."
+          }
+        ],
+        "ticker_analysis": [
+          {
+            "ticker": "PANW",
+            "relevance_context": "Palo Alto Networks announced intent to acquire Israeli startup Terra Security, reportedly valued at $500M to $550M, expected to close in fiscal Q3 2027.",
+            "sentiment": "positive",
+            "price_impact_prediction": "Limited direct price impact expected given the deal's size relative to Palo Alto Networks. Modest support possible if traders view it as expanding its AI security offering.",
+            "confidence": "medium",
+            "reasoning": "Deal value is reported by Calcalist and Globes but not officially disclosed. Closing is subject to customary conditions and is months away."
+          }
+        ]
+      },
+      "earnings": null,
+      "story_id": "7b33113960551e60",
+      "sources_count": 40,
+      "sources": [
+        "prnewswire.com",
+        "tradingview.com",
+        "investing.com",
+        "seekingalpha.com",
+        "cryptobriefing.com",
+        "citybiz.co",
+        "unite.ai",
+        "calcalistech.com",
+        "tipranks.com",
+        "rttnews.com"
+      ],
+      "search_match": null
+    },
+    {
+      "uid": "193adf07c78a885a",
+      "title": "Churchill Downs agrees to sell two casino resorts to Clairvest for US$940m",
+      "url": "https://www.ownedcore.com/aumanufacturing/churchill-downs-agrees-to-sell-two-casino-resorts-to-clairvest-for-us940m",
+      "source": "ownedcore.com",
+      "source_domain": "ownedcore.com",
+      "summary": "Churchill Downs Inc. agreed to sell two U.S. casino resorts to Clairvest Group for $940M. The deals, expected to close in 2027, involve del Lago Resort & Casino for $500M and Terre Haute Casino Resort for $440M. Proceeds will be used for corporate purposes, including debt reduction and share buybacks. This is part of a broader disposal program. Churchill Downs reported Q3 net revenue of $696M, up 2% year-over-year.",
+      "category": "mergers_acquisitions",
+      "relevance_score": 9,
+      "time_published": "2026-12-25T13:00:47+00:00",
+      "created_at": "2026-12-25T18:01:02.514657+00:00",
+      "banner_image": "https://www.ownedcore.com/aumanufacturing/wp-content/uploads/2026/01/slot-machines-701707_1280.jpg",
+      "source_type": "gdelt",
+      "tickers": [
+        "CHDN"
+      ],
+      "read_time_minutes": 2,
+      "ownership_form": null,
+      "insider": null,
+      "filing": null,
+      "event": null,
+      "analysis": {
+        "actionability": "medium",
+        "information_novelty": 8,
+        "timing_relevance": "Deal announced 23 December, reported 25 December during holiday trading",
+        "market_sentiment_alignment": "Positive catalyst from asset monetization and capital return optionality",
+        "background_context": "Churchill Downs is best known for the Kentucky Derby racetrack. In July 2026 it said it would sell nine casino properties across eight states to focus on horse racing and wagering.",
+        "market_relevance_summary": "A material, newly announced US$940m asset sale by a mid-cap listed operator. Relevant to CHDN holders and regional gaming trades.",
+        "indirect_market_effects": {
+          "sector_implications": "Signals continued consolidation and asset sales among regional casino operators. Private equity appetite for gaming assets is confirmed.",
+          "regional_market_impact": "Affects New York and Indiana regional gaming markets through ownership change. Seven further properties in Florida, Iowa, Maine, Maryland, Mississippi and Pennsylvania are still slated for sale.",
+          "global_market_relevance": "Limited direct global relevance. A mid-cap US deal with modest read-across to other gaming names."
+        },
+        "alternative_perspectives": {
+          "contrarian_view": "Sale prices may be modest against the value of the assets, and disposals could signal weaker regional gaming economics.",
+          "overlooked_factors": "Holiday timing may limit reaction. Pending approvals from gaming authorities could delay or complicate closing in 2027."
+        },
+        "key_entities": [
+          {
+            "name": "Churchill Downs Incorporated",
+            "entity_type": "company",
+            "description": "Louisville-based owner of the Kentucky Derby racetrack and seller of the casino resorts."
+          },
+          {
+            "name": "Clairvest Group",
+            "entity_type": "company",
+            "description": "Toronto-based private equity firm whose funds are buying the two casino resorts."
+          },
+          {
+            "name": "del Lago Resort & Casino",
+            "entity_type": "asset",
+            "description": "Waterloo, New York casino resort sold for US$500m."
+          },
+          {
+            "name": "Terre Haute Casino Resort",
+            "entity_type": "asset",
+            "description": "Terre Haute, Indiana casino resort sold for US$440m."
+          }
+        ],
+        "ticker_analysis": [
+          {
+            "ticker": "CHDN",
+            "relevance_context": "Agreed to sell del Lago and Terre Haute casino resorts to Clairvest funds for US$940m in cash, announced 23 December.",
+            "sentiment": "positive",
+            "price_impact_prediction": "Likely supportive as the company monetizes regional gaming assets and sharpens its focus on racing and wagering, though closing depends on 2027 gaming approvals.",
+            "confidence": "medium",
+            "reasoning": "Deal is material and independent of the other sale. Proceeds use is general, and regulatory approval timing adds uncertainty."
+          }
+        ]
+      },
+      "earnings": null,
+      "story_id": "49f185ed07eb5139",
+      "sources_count": 13,
+      "sources": [
+        "tradingview.com",
+        "finance.yahoo.com",
+        "seekingalpha.com",
+        "econotimes.com",
+        "rttnews.com",
+        "investing.com",
+        "wthitv.com",
+        "casino.org",
+        "minichart.com.sg",
+        "wwbl.com"
+      ],
+      "search_match": null
+    },
+    {
+      "uid": "aabc0601643c504d",
+      "title": "Ares agrees $11-a-unit XPLR acquisition and wider recapitalisation",
+      "url": "https://www.londondaily.news/ares-agrees-11-a-unit-xplr-acquisition-and-wider-recapitalisation",
+      "source": "londondaily.news",
+      "source_domain": "londondaily.news",
+      "summary": "XPLR Infrastructure agreed to a $11-per-unit cash acquisition by an Ares-managed fund, with completion expected in Q2 2027. The deal includes $1.5B in new equity and $1.9B in debt to refinance its renewable energy portfolio. The $11 offer is a 79% premium over the 30-day average price. The transaction requires shareholder and regulatory approvals and includes a 45-day go-shop period for alternative bids.",
+      "category": "mergers_acquisitions",
+      "relevance_score": 9,
+      "time_published": "2026-12-25T10:12:19+00:00",
+      "created_at": "2026-12-25T14:11:54.132644+00:00",
+      "banner_image": "http://d2fryjlmubyuuh.cloudfront.net/wp-content/uploads/2026/12/25080827/rb-01-final.jpg",
+      "source_type": "gdelt",
+      "tickers": [
+        "NEE",
+        "XIFR"
+      ],
+      "read_time_minutes": 4,
+      "ownership_form": null,
+      "insider": null,
+      "filing": null,
+      "event": null,
+      "analysis": {
+        "actionability": "high",
+        "information_novelty": 9,
+        "timing_relevance": "Announced 24 Dec; reacts at next market open after holiday weekend; 45-day go-shop running",
+        "market_sentiment_alignment": "Cash offer anchors the stock near $11; upside tied to deal certainty and possible competing bid",
+        "background_context": "XPLR Infrastructure holds a partial interest in about a 10 GW net portfolio of contracted wind, solar and storage assets across 28 US states, operated by NextEra Energy Resources.",
+        "market_relevance_summary": "Fresh, material take-private of a listed renewable infrastructure partnership with billions in new capital.",
+        "indirect_market_effects": {
+          "sector_implications": "Signals private infrastructure capital bidding for contracted renewable portfolios and recapitalisation of yieldco-style structures.",
+          "regional_market_impact": "Primarily US: 28-state renewable portfolio, federal energy and New York state approvals required.",
+          "global_market_relevance": "Low; a domestic take-private of a US-listed energy partnership."
+        },
+        "alternative_perspectives": {
+          "contrarian_view": "The $11 price is a 79% premium to a depressed 30-day VWAP, and the stock may trade well below it if the go-shop or approvals falter.",
+          "overlooked_factors": "Convertible equity financing of about $3.3B is being extinguished, and the deal depends on a unitholder vote where affiliated units also count."
+        },
+        "key_entities": [
+          {
+            "name": "XPLR Infrastructure",
+            "entity_type": "company",
+            "description": "Publicly traded energy partnership subject to the cash acquisition."
+          },
+          {
+            "name": "Ares",
+            "entity_type": "company",
+            "description": "Asset manager whose infrastructure fund is acquiring the public units."
+          },
+          {
+            "name": "NextEra Energy",
+            "entity_type": "company",
+            "description": "Parent of the operator and retaining about 30% of the operating partnership."
+          }
+        ],
+        "ticker_analysis": [
+          {
+            "ticker": "NEE",
+            "relevance_context": "NextEra indirect subsidiary keeps about 30% of the operating partnership and sells surplus interconnection rights for about $400M net.",
+            "sentiment": "neutral",
+            "price_impact_prediction": "Limited direct price effect; a modest capital recycling benefit is implied but not quantified in the article.",
+            "confidence": "medium",
+            "reasoning": "Article describes NextEra as holder of the remaining stake, voting agreement party, and operator of the portfolio, with ~$400M proceeds from rights sale."
+          }
+        ]
+      },
+      "earnings": null,
+      "story_id": "0d86ea1332b3522b",
+      "sources_count": 18,
+      "sources": [
+        "prnewswire.com",
+        "tradingview.com",
+        "tipranks.com",
+        "grafa.com",
+        "morningstar.com",
+        "investing.com",
+        "finance.yahoo.com",
+        "startupfortune.com",
+        "quiverquant.com",
+        "finance.biggo.com"
+      ],
+      "search_match": null
+    }
+  ]
+}

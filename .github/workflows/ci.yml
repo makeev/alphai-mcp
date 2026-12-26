@@ -1,0 +1,28 @@
+name: Check documentation and clients
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python3 -m py_compile examples/*.py
+      - run: python3 .github/check.py
+      - run: npm ci --prefix examples --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix examples run check
